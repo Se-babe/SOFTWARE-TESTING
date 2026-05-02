@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0.014" tests="11" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\SEBABE\Desktop\SOFTWARE TESTING\meetingplanner\target\test-classes;C:\Users\SEBABE\Desktop\SOFTWARE TESTING\meetingplanner\target\classes;C:\Users\SEBABE\.m2\repository\junit\junit\4.11\junit-4.11.jar;C:\Users\SEBABE\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Africa/Kampala"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="ZA"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.15.6-hotspot\bin"/>
+    <property name="sun.java.command" value="C:\Users\SEBABE\AppData\Local\Temp\surefire9361455478447662501\surefirebooter7178164264778195425.jar C:\Users\SEBABE\AppData\Local\Temp\surefire9361455478447662501 2026-05-02T13-32-35_403-jvmRun1 surefire14138928414902225916tmp surefire_015884624696930111048tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\SEBABE\Desktop\SOFTWARE TESTING\meetingplanner\target\test-classes;C:\Users\SEBABE\Desktop\SOFTWARE TESTING\meetingplanner\target\classes;C:\Users\SEBABE\.m2\repository\junit\junit\4.11\junit-4.11.jar;C:\Users\SEBABE\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\SEBABE"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-04-15"/>
+    <property name="java.home" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.15.6-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\SEBABE\Desktop\SOFTWARE TESTING\meetingplanner"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\SEBABE\AppData\Local\Temp\surefire9361455478447662501\surefirebooter7178164264778195425.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.15+6"/>
+    <property name="user.name" value="SEBABE"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.15+6"/>
+    <property name="localRepository" value="C:\Users\SEBABE\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\SEBABE\AppData\Local\Temp\"/>
+    <property name="java.version" value="17.0.15"/>
+    <property name="user.dir" value="C:\Users\SEBABE\Desktop\SOFTWARE TESTING\meetingplanner"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-17.0.15.6-hotspot\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Python314\Scripts\;C:\Python314\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python313\;C:\Program Files\Eclipse Adoptium\jdk-17.0.15.6-hotspot\bin;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\xampp\php;C:\composer;C:\Program Files\Git LFS;C:\ProgramData\chocolatey\bin;C:\Program Files\Microchip\xc8\v2.36\bin;C:\Program Files\nodejs\;C:\Python314\Scripts\;C:\Python314\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python313\;C:\Program Files\Eclipse Adoptium\jdk-17.0.15.6-hotspot\bin;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\xampp\php;C:\composer;C:\Program Files\Git LFS;C:\ProgramData\chocolatey\bin;C:\Program Files\Microchip\xc8\v2.36\bin;C:\Program Files\nodejs\;C:\Ruby34-x64\bin;C:\Users\SEBABE\AppData\Local\Programs\Quarto\bin;C:\Users\SEBABE\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python310\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python312\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\SEBABE\AppData\Local\Programs\Python\Python313\;C:\Users\SEBABE\AppData\Local\Programs\Python\Launcher\;C:\Users\SEBABE\AppData\Local\Microsoft\WindowsApps;C:\Users\SEBABE\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\SEBABE\AppData\Roaming\Composer\vendor\bin;C:\MinGW\bin;C:\flutter\bin;C:\Android\cmdline-tools\bin;C:\Android\Sdk\platform-tools;C:\Users\SEBABE\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin;C:\Users\SEBABE\AppData\Roaming\npm;C:\Ruby34-x64\bin;C:\Users\SEBABE\AppData\Local\Programs\cursor\resources\app\bin;C:\Tools\apache-maven-3.9.15\bin;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.15+6"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="presentation_studentExpectLeadingTrailingSpacesIgnoredOnEmployeeLookup" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0">
+    <failure message="Expected trimming to mimic web forms; actually: Requested employee does not exist" type="java.lang.AssertionError">java.lang.AssertionError: Expected trimming to mimic web forms; actually: Requested employee does not exist
+	at edu.sc.bse3211.meetingplanner.OrganizationTest.presentation_studentExpectLeadingTrailingSpacesIgnoredOnEmployeeLookup(OrganizationTest.java:117)
+</failure>
+  </testcase>
+  <testcase name="testGetEmployeeExists" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testGetRoomMissingThrows" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testGetEmployeeNullArgument_noMatch_throws" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testGetRoomNullArgument_noMatch_throws" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testAllPredefinedEmployeesReachable" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0.014"/>
+  <testcase name="testRoomListsNonEmpty" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testGetEmployeeEmptyStringThrows" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testGetEmployeeWrongSpellingThrows" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testAllPredefinedRoomsReachable" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+  <testcase name="testGetRoomExists" classname="edu.sc.bse3211.meetingplanner.OrganizationTest" time="0"/>
+</testsuite>

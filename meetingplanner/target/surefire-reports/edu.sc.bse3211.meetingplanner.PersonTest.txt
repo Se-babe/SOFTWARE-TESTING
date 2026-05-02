@@ -1,0 +1,10 @@
+-------------------------------------------------------------------------------
+Test set: edu.sc.bse3211.meetingplanner.PersonTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.005 s <<< FAILURE! - in edu.sc.bse3211.meetingplanner.PersonTest
+presentation_studentExpectLowercaseOnlyInConflictBanner(edu.sc.bse3211.meetingplanner.PersonTest)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: 
+presentation: expected lowercase name in banner; real message has capitals: Conflict for attendee Busy Bee:
+Overlap with another item - Morning - scheduled from 9 and 10
+	at edu.sc.bse3211.meetingplanner.PersonTest.presentation_studentExpectLowercaseOnlyInConflictBanner(PersonTest.java:121)
+

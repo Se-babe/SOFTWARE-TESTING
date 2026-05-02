@@ -1,0 +1,26 @@
+-------------------------------------------------------------------------------
+Test set: edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.008 s <<< FAILURE! - in edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests
+testDay32_wrongExpectedMessageDetail(edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests)  Time elapsed: 0 s  <<< FAILURE!
+org.junit.ComparisonFailure: expected:<Day [value out of range for any month]> but was:<Day [does not exist.]>
+	at edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests.testDay32_wrongExpectedMessageDetail(LabDemonstrationFailingTests.java:73)
+
+testRoomLookup_caseInsensitive_studentAssumption(edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Presentation note: assumed case-insensitive room IDs like web logins; actually: Requested room does not exist
+	at edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests.testRoomLookup_caseInsensitive_studentAssumption(LabDemonstrationFailingTests.java:87)
+
+testAdjacentSlots_touchingHours_studentExpectsBothAllowed(edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Presentation note: expected touching slots to both succeed; app rejected with: Overlap with another item - Slot A - scheduled from 10 and 11
+	at edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests.testAdjacentSlots_touchingHours_studentExpectsBothAllowed(LabDemonstrationFailingTests.java:60)
+
+testApril31_realGregorian_expectTimeConflict(edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests)  Time elapsed: 0.001 s  <<< FAILURE!
+java.lang.AssertionError: Expected exception: edu.sc.bse3211.meetingplanner.TimeConflictException
+
+testEmployeeLookup_extraSpaces_studentAssumption(edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Presentation note: assumed tolerant whitespace in names; actually: Requested employee does not exist
+	at edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests.testEmployeeLookup_extraSpaces_studentAssumption(LabDemonstrationFailingTests.java:101)
+
+testFebruary30_realGregorian_expectTimeConflict(edu.sc.bse3211.meetingplanner.LabDemonstrationFailingTests)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Expected exception: edu.sc.bse3211.meetingplanner.TimeConflictException
+

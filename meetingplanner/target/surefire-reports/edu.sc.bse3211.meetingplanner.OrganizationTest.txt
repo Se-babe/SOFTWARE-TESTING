@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: edu.sc.bse3211.meetingplanner.OrganizationTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.014 s <<< FAILURE! - in edu.sc.bse3211.meetingplanner.OrganizationTest
+presentation_studentExpectLeadingTrailingSpacesIgnoredOnEmployeeLookup(edu.sc.bse3211.meetingplanner.OrganizationTest)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Expected trimming to mimic web forms; actually: Requested employee does not exist
+	at edu.sc.bse3211.meetingplanner.OrganizationTest.presentation_studentExpectLeadingTrailingSpacesIgnoredOnEmployeeLookup(OrganizationTest.java:117)
+

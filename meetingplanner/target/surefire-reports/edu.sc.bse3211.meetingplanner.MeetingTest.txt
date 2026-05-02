@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: edu.sc.bse3211.meetingplanner.MeetingTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.003 s <<< FAILURE! - in edu.sc.bse3211.meetingplanner.MeetingTest
+presentation_studentExpectVacationUsesEmptyDescriptionNotNull(edu.sc.bse3211.meetingplanner.MeetingTest)  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Two-arg Meeting should expose empty description expected:<> but was:<null>
+	at edu.sc.bse3211.meetingplanner.MeetingTest.presentation_studentExpectVacationUsesEmptyDescriptionNotNull(MeetingTest.java:130)
+

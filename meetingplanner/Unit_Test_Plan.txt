@@ -1,0 +1,82 @@
+================================================================================
+BSE3211 – Informal unit test plan (Meeting Planner / Calendar app)
+Student draft – maps planned checks to JUnit classes
+================================================================================
+
+SCOPE
+-----
+We test booking meetings, vacation-style full-day blocks, room/person availability,
+agenda printing, and organisation lookups. Tests mix “happy path”, bad inputs, and
+double-booking, and edge cases (indices, boundaries).
+
+FEATURE AREAS & WHAT CAN GO WRONG
+---------------------------------
+
+1) Booking a meeting (Calendar / Room / Person)
+   - Normal: valid month/day, start < end, hours 0–23, no overlap → meeting stored.
+   - Illegal day: day < 1 or day > 31 → TimeConflictException (“Day does not exist.”).
+   - Illegal month: month < 1 or invalid upper bound in code → TimeConflictException.
+   - Illegal time: start/end outside 0–23, or start >= end → TimeConflictException.
+   - Overlap: second meeting overlapping first → TimeConflictException with overlap text.
+   - Edge: `isBusy` / `checkTimes` require query start < end; asking for the same hour twice
+     (e.g. 9–9) throws like other invalid intervals.
+   - Boundary: a query starting exactly when another meeting ends may still count as busy
+     with the current inclusive logic—tests document that.
+   - “February 35th”: day 35 should be rejected as invalid day.
+
+2) Booking vacation (Meeting(month, day) or Meeting(month, day, desc) – full day 0–23)
+   - Normal: whole day blocked; room/person isBusy for times inside that day.
+   - Same error cases as meetings for invalid dates/times (where applicable).
+
+3) Room availability (Room.isBusy → Calendar.isBusy)
+   - Same checks as calendar; Room wraps exception with “Conflict for room …”.
+
+4) Person availability (Person.isBusy)
+   - Same as calendar; wrapper mentions attendee name.
+
+5) Agenda – room or person (printAgenda(month) / printAgenda(month, day))
+   - Normal: string contains scheduled meeting lines.
+   - Invalid indices when getting/removing meetings – possible runtime errors (IndexOutOfBounds).
+
+6) Organisation – lookup room / employee by string
+   - Known ID or name → returns object.
+   - Unknown → Exception with message about missing room/employee.
+
+7) Meeting helper behaviour (Meeting class)
+   - Constructors set fields; `addAttendee` initialises the list when needed.
+   - `toString()` uses safe fallbacks for missing room / attendees / description.
+
+RISK / NOTES FROM READING THE SOURCE
+------------------------------------
+- Months are validated as 1–12 in `checkTimes` (December allowed).
+- Invalid calendar dates (e.g. Feb 30) use placeholder “Day does not exist” meetings;
+  overlap detection skips those placeholders via null-safe description checks.
+- Overlap messages handle meetings with no description (“(no description)”).
+
+TRACEABILITY (rough)
+--------------------
+CalendarTest          – holidays, December, illegal day/month/hour, overlaps, agenda,
+                        clearSchedule, get/remove edge cases, monthly agenda header.
+RoomTest              – add/isBusy, inclusive boundary behaviour, conflict wrapping,
+                        invalid month, removeMeeting, day 32 rejected.
+PersonTest            – vacation, overlap wrapping, agenda, illegal hour, two meetings same day,
+                        invalid month vacation.
+OrganizationTest      – every predefined room/employee, typos, empty name, list sizes.
+MeetingTest           – constructors, toString (minimal + full), add/remove attendee.
+
+RUNNING TESTS
+-------------
+From `meetingplanner`:
+  • Full suite: `mvn clean test`
+    → Eleven intentional failures: six in `LabDemonstrationFailingTests` (Maven class name ends
+      in `Tests`, not `Test`) plus one `presentation_*` method each in `CalendarTest`,
+      `MeetingTest`, `OrganizationTest`, `PersonTest`, and `RoomTest`.
+
+  • Run only the grouped lab-fail class:
+      `mvn "-Dtest=LabDemonstrationFailingTests" test`
+
+  • “All green” is not available from a single `-Dtest=` list anymore unless you `@Ignore` the
+      `presentation_*` methods and exclude `LabDemonstrationFailingTests` (or delete those demos).
+
+END
+================================================================================
