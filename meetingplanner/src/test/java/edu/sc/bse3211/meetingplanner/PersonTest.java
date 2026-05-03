@@ -14,6 +14,7 @@ public class PersonTest {
 		return m;
 	}
 
+	// PER-001
 	@Test
 	public void testVacationBlocksWholeDay() throws TimeConflictException {
 		Person p = new Person("Test User");
@@ -21,6 +22,7 @@ public class PersonTest {
 		assertTrue(p.isBusy(5, 15, 0, 23));
 	}
 
+	// PER-002
 	@Test
 	public void testPersonOverlapWrappedMessage() throws TimeConflictException {
 		Person p = new Person("Busy Bee");
@@ -35,6 +37,7 @@ public class PersonTest {
 		}
 	}
 
+	// PER-003
 	@Test
 	public void testPersonAgendaForDay() throws TimeConflictException {
 		Person p = new Person("Agenda Person");
@@ -48,6 +51,7 @@ public class PersonTest {
 		assertTrue(day.contains("Agenda for 4/4"));
 	}
 
+	// PER-004
 	@Test
 	public void testPersonIllegalHourPropagates() {
 		Person p = new Person("x");
@@ -59,6 +63,7 @@ public class PersonTest {
 		}
 	}
 
+	// PER-005
 	@Test
 	public void testPersonTwoMeetingsSameDayNoOverlap() throws TimeConflictException {
 		Person p = new Person("Planner");
@@ -69,12 +74,14 @@ public class PersonTest {
 		assertFalse(p.isBusy(8, 8, 11, 14));
 	}
 
+	// PER-006
 	@Test(expected = TimeConflictException.class)
 	public void testPersonVacationOnBadMonthRejected() throws TimeConflictException {
 		Person p = new Person("Away");
 		p.addMeeting(new Meeting(13, 1, "Holiday"));
 	}
 
+	// PER-007
 	@Test
 	public void testVacationThenOverlappingTimedMeeting_rejected() throws TimeConflictException {
 		Person p = new Person("Booked");
@@ -87,6 +94,7 @@ public class PersonTest {
 		}
 	}
 
+	// PER-008
 	@Test
 	public void testPersonIsBusy_endHourIllegal_propagates() {
 		Person p = new Person("z");
@@ -98,6 +106,7 @@ public class PersonTest {
 		}
 	}
 
+	// PER-009
 	@Test
 	public void testGetMeetingAfterAdd_returnsSameDescription() throws TimeConflictException {
 		Person p = new Person("Save check");
@@ -106,6 +115,7 @@ public class PersonTest {
 		assertEquals("Saved", got.getDescription());
 	}
 
+	// PER-010
 	/**
 	 * Presentation-only failure: conflict banner echoes the attendee name with original casing —
 	 * asserting lowercase substring fails even though overlap happened.

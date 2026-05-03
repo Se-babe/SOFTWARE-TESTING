@@ -8,6 +8,7 @@ import org.junit.Test;
 
 public class MeetingTest {
 
+	// MTG-001
 	@Test
 	public void testVacationConstructor_setsFullDay() {
 		Meeting v = new Meeting(6, 1);
@@ -17,6 +18,7 @@ public class MeetingTest {
 		assertEquals(1, v.getDay());
 	}
 
+	// MTG-002
 	@Test
 	public void testVacationWithDescription_storesText() {
 		Meeting v = new Meeting(7, 10, "Summer break");
@@ -25,6 +27,7 @@ public class MeetingTest {
 		assertEquals(23, v.getEndTime());
 	}
 
+	// MTG-003
 	@Test
 	public void testTimedMeeting_setters() {
 		Meeting m = new Meeting(2, 2, 10, 11);
@@ -34,6 +37,9 @@ public class MeetingTest {
 		assertEquals(12, m.getEndTime());
 	}
 
+	
+
+	// MTG-004
 	@Test
 	public void testFullConstructor_roundTrip() {
 		ArrayList<Person> people = new ArrayList<Person>();
@@ -45,6 +51,7 @@ public class MeetingTest {
 		assertEquals("Board meeting", m.getDescription());
 	}
 
+	// MTG-005
 	@Test
 	public void testToString_simpleTimedMeeting_handlesMissingRoomAndAttendees() {
 		Meeting m = new Meeting(1, 2, 8, 9);
@@ -57,6 +64,7 @@ public class MeetingTest {
 		assertTrue(s.contains("8 - 9"));
 	}
 
+	// MTG-006
 	@Test
 	public void testToString_withRoomAndAttendees_formatsAttendanceLine() {
 		ArrayList<Person> group = new ArrayList<Person>();
@@ -72,6 +80,7 @@ public class MeetingTest {
 		assertFalse(s.endsWith(","));
 	}
 
+	// MTG-007
 	@Test
 	public void testAddAttendee_initializesListWhenNull() {
 		Meeting m = new Meeting();
@@ -80,6 +89,7 @@ public class MeetingTest {
 		assertEquals("Late join", m.getAttendees().get(0).getName());
 	}
 
+	// MTG-008
 	@Test
 	public void testRemoveAttendee_whenEmpty_noCrash() {
 		Meeting m = new Meeting();
@@ -87,6 +97,7 @@ public class MeetingTest {
 		assertNull(m.getAttendees());
 	}
 
+	// MTG-009
 	@Test
 	public void testRemoveAttendee_existingPerson() {
 		Meeting m = new Meeting();
@@ -96,6 +107,11 @@ public class MeetingTest {
 		assertEquals(0, m.getAttendees().size());
 	}
 
+	
+
+	
+
+	// MTG-010
 	@Test
 	public void testDefaultConstructor_intFieldsDefaultToZero() {
 		Meeting m = new Meeting();
@@ -105,6 +121,7 @@ public class MeetingTest {
 		assertEquals(0, m.getEndTime());
 	}
 
+	// MTG-011
 	@Test
 	public void testTwoArgVacation_nullDescriptionAllowed() {
 		Meeting m = new Meeting(4, 4);
@@ -112,6 +129,7 @@ public class MeetingTest {
 		assertEquals(23, m.getEndTime());
 	}
 
+	// MTG-012
 	@Test
 	public void testSetRoom_roundTrip() {
 		Meeting m = new Meeting(1, 1, 10, 11);
@@ -120,6 +138,7 @@ public class MeetingTest {
 		assertSame(r, m.getRoom());
 	}
 
+	// MTG-013
 	/**
 	 * Presentation-only failure: two-arg vacation constructor leaves {@link Meeting#getDescription()}
 	 * {@code null}; student guessed empty string {@code ""}.
@@ -128,5 +147,25 @@ public class MeetingTest {
 	public void presentation_studentExpectVacationUsesEmptyDescriptionNotNull() {
 		Meeting v = new Meeting(5, 6);
 		assertEquals("Two-arg Meeting should expose empty description", "", v.getDescription());
+	}
+
+	// MTG-014
+	@Test
+	public void testRemoveAttendee_sameNameDifferentObject_removesExpected() {
+		Meeting m = new Meeting();
+		m.addAttendee(new Person("Alice"));
+		m.removeAttendee(new Person("Alice"));
+		assertEquals(0, m.getAttendees().size());
+	}
+
+	// MTG-015
+	@Test
+	public void testTimedMeeting_endBeforeStart_rejected() {
+		try {
+			new Meeting(2, 2, 15, 10);
+			fail("Meeting should reject end time before start time");
+		} catch (IllegalArgumentException e) {
+			// expected
+		}
 	}
 }

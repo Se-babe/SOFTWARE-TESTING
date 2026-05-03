@@ -14,6 +14,7 @@ public class RoomTest {
 		return m;
 	}
 
+	// ROM-001
 	@Test
 	public void testRoomAddMeetingWorks() throws TimeConflictException {
 		Room r = new Room("LLT6A");
@@ -22,6 +23,7 @@ public class RoomTest {
 		assertTrue(r.isBusy(3, 20, 10, 11));
 	}
 
+	// ROM-002
 	@Test
 	public void testRoomIsBusyFalseOutsideBooking() throws TimeConflictException {
 		Room r = new Room("LLT6B");
@@ -31,6 +33,7 @@ public class RoomTest {
 		assertFalse(r.isBusy(4, 12, 17, 18));
 	}
 
+	// ROM-003
 	@Test
 	public void testRoomConflictPrependsRoomIdAndKeepsCause() throws TimeConflictException {
 		Room r = new Room("LAB2");
@@ -45,6 +48,7 @@ public class RoomTest {
 		}
 	}
 
+	// ROM-004
 	@Test
 	public void testRoomInvalidMonth_propagatesMessage() {
 		Room r = new Room("LLT3A");
@@ -56,6 +60,7 @@ public class RoomTest {
 		}
 	}
 
+	// ROM-005
 	@Test
 	public void testRoomPrintAgendaMonth_hasHeader() throws TimeConflictException {
 		Room r = new Room("LLT3A");
@@ -68,6 +73,7 @@ public class RoomTest {
 		assertTrue(s.contains("Lab"));
 	}
 
+	// ROM-006
 	@Test
 	public void testRoomRemoveMeeting_afterAdd_listShrinks() throws TimeConflictException {
 		Room r = new Room("LLT2C");
@@ -76,12 +82,14 @@ public class RoomTest {
 		assertFalse(r.isBusy(11, 11, 10, 11));
 	}
 
+	// ROM-007
 	@Test(expected = TimeConflictException.class)
 	public void testRoomDay32Rejected() throws TimeConflictException {
 		Room r = new Room("LAB2");
 		r.addMeeting(timed(3, 32, 9, 10, "invalid day"));
 	}
 
+	// ROM-008
 	@Test
 	public void testRoomIsBusy_reverseHoursThrowsLikeCalendar() {
 		Room r = new Room("LLT6A");
@@ -93,6 +101,7 @@ public class RoomTest {
 		}
 	}
 
+	// ROM-009
 	@Test
 	public void testRoomGetMeetingReflectsBooking() throws TimeConflictException {
 		Room r = new Room("LAB2");
@@ -100,6 +109,7 @@ public class RoomTest {
 		assertEquals("Stored", r.getMeeting(8, 19, 0).getDescription());
 	}
 
+	// ROM-010
 	/**
 	 * Presentation-only failure: student memorised HTTP-style prefix — overlap text never contains it.
 	 */

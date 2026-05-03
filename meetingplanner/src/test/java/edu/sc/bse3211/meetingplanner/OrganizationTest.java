@@ -6,6 +6,7 @@ import org.junit.Test;
 
 public class OrganizationTest {
 
+	// ORG-001
 	@Test
 	public void testGetRoomExists() throws Exception {
 		Organization org = new Organization();
@@ -13,6 +14,7 @@ public class OrganizationTest {
 		assertEquals("LLT6B", r.getID());
 	}
 
+	// ORG-002
 	@Test
 	public void testAllPredefinedRoomsReachable() throws Exception {
 		Organization org = new Organization();
@@ -22,6 +24,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-003
 	@Test
 	public void testGetEmployeeExists() throws Exception {
 		Organization org = new Organization();
@@ -29,6 +32,7 @@ public class OrganizationTest {
 		assertEquals("Namugga Martha", p.getName());
 	}
 
+	// ORG-004
 	@Test
 	public void testAllPredefinedEmployeesReachable() throws Exception {
 		Organization org = new Organization();
@@ -41,6 +45,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-005
 	@Test
 	public void testGetRoomMissingThrows() throws Exception {
 		Organization org = new Organization();
@@ -52,6 +57,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-006
 	@Test
 	public void testGetEmployeeWrongSpellingThrows() throws Exception {
 		Organization org = new Organization();
@@ -64,6 +70,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-007
 	@Test
 	public void testGetEmployeeEmptyStringThrows() throws Exception {
 		Organization org = new Organization();
@@ -75,6 +82,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-008
 	@Test
 	public void testRoomListsNonEmpty() {
 		Organization org = new Organization();
@@ -82,6 +90,7 @@ public class OrganizationTest {
 		assertEquals(5, org.getEmployees().size());
 	}
 
+	// ORG-009
 	@Test
 	public void testGetRoomNullArgument_noMatch_throws() throws Exception {
 		Organization org = new Organization();
@@ -93,6 +102,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-010
 	@Test
 	public void testGetEmployeeNullArgument_noMatch_throws() throws Exception {
 		Organization org = new Organization();
@@ -104,6 +114,7 @@ public class OrganizationTest {
 		}
 	}
 
+	// ORG-011
 	/**
 	 * Presentation-only failure: lookup strings are matched exactly — surrounding spaces break the match.
 	 */
@@ -115,6 +126,51 @@ public class OrganizationTest {
 			assertEquals("Namugga Martha", p.getName());
 		} catch (Exception e) {
 			fail("Expected trimming to mimic web forms; actually: " + e.getMessage());
+		}
+	}
+
+	// ORG-012
+	/**
+	 * Presentation-only failure: users often type multiple spaces between names.
+	 */
+	@Test
+	public void presentation_studentExpectDoubleSpacesIgnoredOnEmployeeLookup() throws Exception {
+		Organization org = new Organization();
+		try {
+			Person p = org.getEmployee("Namugga  Martha");
+			assertEquals("Namugga Martha", p.getName());
+		} catch (Exception e) {
+			fail("Expected extra spaces to be ignored; actually: " + e.getMessage());
+		}
+	}
+
+	// ORG-013
+	/**
+	 * Presentation-only failure: users often do not match capitalization exactly.
+	 */
+	@Test
+	public void presentation_studentExpectCaseInsensitiveEmployeeLookup() throws Exception {
+		Organization org = new Organization();
+		try {
+			Person p = org.getEmployee("namugga martha");
+			assertEquals("Namugga Martha", p.getName());
+		} catch (Exception e) {
+			fail("Expected case-insensitive lookup; actually: " + e.getMessage());
+		}
+	}
+
+	// Extra (not in ORG table): room lookup case-insensitivity
+	/**
+	 * Presentation-only failure: users may not match room ID capitalization.
+	 */
+	@Test
+	public void presentation_studentExpectCaseInsensitiveRoomLookup() throws Exception {
+		Organization org = new Organization();
+		try {
+			Room r = org.getRoom("llt6b");
+			assertEquals("LLT6B", r.getID());
+		} catch (Exception e) {
+			fail("Expected case-insensitive lookup; actually: " + e.getMessage());
 		}
 	}
 }
